@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kartu Ucapan Natal</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script> 
+    
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <link rel="stylesheet" href="style.css"> 
+    
+</head>
+
+<body class="bg-christmas-green flex items-center justify-center min-h-screen p-4 overflow-hidden">
+    
+    <audio id="christmasMusic" loop>
+        <source src="Winter Wonderland.mp3" type="audio/mp3">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+
+    <div id="app">
+        <div class="snow-container"></div> 
+
+        <button 
+            @click="toggleMusic"
+            class="music-control absolute top-4 right-4 p-3 rounded-full 
+                   bg-white text-christmas-green shadow-lg hover:shadow-xl transition z-50"
+        >
+            <i :class="isPlaying ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark'" class="text-xl"></i>
+        </button>
+
+        <div 
+            class="card-container relative w-full max-w-lg h-96 
+                   bg-white shadow-2xl rounded-xl cursor-pointer 
+                   transition-transform duration-1000 transform-gpu" 
+            :class="{ 'is-open': isOpened }" 
+            @click="openCard"
+        >
+
+            <transition name="fade">
+                <div 
+                    v-if="!isOpened" 
+                    class="card-front absolute inset-0 flex flex-col items-center justify-center 
+                           bg-christmas-red rounded-xl p-8 border-8 border-gold-accent 
+                           backface-hidden"
+                >
+                    <div class="absolute top-8 text-gold-accent">
+                       <i class="fa-solid fa-candy-cane text-7xl animate-pulse"></i> 
+                       <i class="fa-solid fa-gifts text-7xl animate-pulse"></i> 
+                       <i class="fa-solid fa-holly-berry text-7xl animate-pulse"></i>
+                    </div>
+                    
+                    <p class="greeting-prompt text-white text-3xl font-serif font-bold tracking-wider mt-24">
+                        <i class="fa-solid fa-computer-mouse text-3xl text-black"></i>Klik untuk Membuka!
+                    </p>
+                </div>
+            </transition>
+
+            <transition name="fade">
+                <div 
+                    v-if="isOpened" 
+                    class="card-back absolute inset-0 flex flex-col items-center justify-center 
+                           bg-white rounded-xl p-8 text-center 
+                           transform rotate-y-180 backface-hidden"
+                >
+                    
+                    <i class="ribbon-bow fa-solid fa-ribbon"></i> 
+
+                    <h1 class="text-christmas-red text-5xl font-extrabold mb-4 font-serif flex items-center space-x-3">
+                        <i class="fa-solid fa-bell"></i>
+                        <span>Selamat Natal!</span> <i class="fa-solid fa-sleigh"></i>
+                    </h1>
+                    
+                    <p class="text-white-700 text-xl mb-6">
+                        Semoga damai dan sukacita Natal menyertai Anda dan keluarga.
+                    </p>
+                    <p class="signature text-christmas-green text-lg font-semibold italic">
+                        - Dari Duly's Family
+                    </p>
+                    
+                    <button 
+                        @click.stop="isOpened = false"
+                        class="mt-6 px-6 py-2 bg-christmas-green text-white rounded-full 
+                               hover:bg-opacity-90 transition duration-300 shadow-lg font-semibold flex items-center space-x-2"
+                    >
+                        <i class="fa-solid fa-lock"></i> 
+                        <span>Tutup Kartu</span>
+                    </button>
+                </div>
+            </transition>
+
+        </div>
+    </div>
+
+    <footer class="fixed bottom-0 w-full p-2 text-center text-sm z-40">
+        <p class="text-gray text-opacity-80 drop-shadow-md">
+            <i class="fa-solid fa-code text-christmas-red"></i> Dibuat dengan <i class="fa-solid fa-heart text-christmas-red"></i> oleh Jever18
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
